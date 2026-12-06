@@ -19,16 +19,16 @@
   <meta name="author" content="xhd">
   <meta name="keywords" content="">
   
-    <meta name="description" content="前几天我让 AI 用 ESP-IDF 的现有组件驱动了一块 ST7735 LCD。例子跑起来以后，我又翻了翻工程目录，想弄清这些文件各自管什么。下面是我顺着这个例子理出来的九个点。">
+    <meta name="description" content="前几天让 AI 用 ESP-IDF 的现有组件驱动了一块 ST7735 LCD。晚上翻了翻工程目录，感觉不踏实，都是直接交给ai的，很多概念都很模糊，没有拿捏的感觉，不痛块，且最近经常会使用idf开发esp32，所以还是想弄清这些文件各自管什么。于是详细看了一些乐鑫文档，问了gpt，感觉掌握的差不多了，对idf的开发方式由大概的理解和把握了。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ESP-IDF 构建系统与组件管理">
 <meta property="og:url" content="https://xhd-xhd.github.io/2026/12/07/ESP-IDF%20%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BB%84%E4%BB%B6%E7%AE%A1%E7%90%86/index.html">
 <meta property="og:site_name" content="xhd blog">
-<meta property="og:description" content="前几天我让 AI 用 ESP-IDF 的现有组件驱动了一块 ST7735 LCD。例子跑起来以后，我又翻了翻工程目录，想弄清这些文件各自管什么。下面是我顺着这个例子理出来的九个点。">
+<meta property="og:description" content="前几天让 AI 用 ESP-IDF 的现有组件驱动了一块 ST7735 LCD。晚上翻了翻工程目录，感觉不踏实，都是直接交给ai的，很多概念都很模糊，没有拿捏的感觉，不痛块，且最近经常会使用idf开发esp32，所以还是想弄清这些文件各自管什么。于是详细看了一些乐鑫文档，问了gpt，感觉掌握的差不多了，对idf的开发方式由大概的理解和把握了。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://xhd-xhd.github.io/img/else/shell.jpg">
 <meta property="article:published_time" content="2026-12-06T16:30:59.000Z">
-<meta property="article:modified_time" content="2026-12-06T16:41:16.037Z">
+<meta property="article:modified_time" content="2026-12-06T16:54:55.830Z">
 <meta property="article:author" content="xhd">
 <meta property="article:tag" content="CMake">
 <meta property="article:tag" content="ESP-IDF">
@@ -245,7 +245,7 @@
         
         
         
-          13 分钟
+          14 分钟
         
       </span>
     
@@ -296,7 +296,7 @@
             
               <div class="markdown-body">
                 
-                <p>前几天我让 AI 用 ESP-IDF 的现有组件驱动了一块 ST7735 LCD。例子跑起来以后，我又翻了翻工程目录，想弄清这些文件各自管什么。下面是我顺着这个例子理出来的九个点。</p>
+                <p>前几天让 AI 用 ESP-IDF 的现有组件驱动了一块 ST7735 LCD。晚上翻了翻工程目录，感觉不踏实，都是直接交给ai的，很多概念都很模糊，没有拿捏的感觉，不痛块，且最近经常会使用idf开发esp32，所以还是想弄清这些文件各自管什么。于是详细看了一些乐鑫文档，问了gpt，感觉掌握的差不多了，对idf的开发方式由大概的理解和把握了。</p>
 <span id="more"></span>
 
 <h2 id="1-sdkconfig-保存工程配置"><a href="#1-sdkconfig-保存工程配置" class="headerlink" title="1. sdkconfig 保存工程配置"></a>1. <code>sdkconfig</code> 保存工程配置</h2><p>这跟我前面写过的 Linux Kconfig 是一套思路。用 <code>idf.py menuconfig</code> 改选项，结果保存到 <code>sdkconfig</code>，构建时再生成 C&#x2F;C++ 能用的 <code>sdkconfig.h</code>。比如开启 PSRAM 后，代码里就可以用对应的 <code>CONFIG_</code> 宏判断。</p>
@@ -375,7 +375,7 @@
 <p>这个组件自己的 <code>CMakeLists.txt</code> 可以这么写：</p>
 <figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cmake">idf_component_register(<br>    SRCS <span class="hljs-string">&quot;uart.c&quot;</span><br>    INCLUDE_DIRS <span class="hljs-string">&quot;include&quot;</span><br>)<br></code></pre></td></tr></table></figure>
 
-<p>这里调用的是 <strong>ESP-IDF 构建系统的组件注册接口</strong>。你看，注册时不用写组件名，构建系统已经从目录名知道它叫 <code>my_uart</code>。<code>SRCS</code> 写要编的源文件，<code>INCLUDE_DIRS</code> 写公开的头文件目录。别的组件要用它时，才需要写 <code>REQUIRES my_uart</code>。</p>
+<p>这里调用的是 <strong>ESP-IDF 构建系统的组件注册接口</strong>。看到，注册时不用写组件名，构建系统已经从目录名知道它叫 <code>my_uart</code>。<code>SRCS</code> 写要编的源文件，<code>INCLUDE_DIRS</code> 写公开的头文件目录。别的组件要用它时，才需要写 <code>REQUIRES my_uart</code>。</p>
 <h2 id="7-同一行-REQUIRES-可以引用不同地方的组件"><a href="#7-同一行-REQUIRES-可以引用不同地方的组件" class="headerlink" title="7. 同一行 REQUIRES 可以引用不同地方的组件"></a>7. 同一行 <code>REQUIRES</code> 可以引用不同地方的组件</h2><p>ST7735 例子的 <code>main/CMakeLists.txt</code> 里有这么一行：</p>
 <figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cmake">REQUIRES waveshare__esp_lcd_st7735 esp_psram spi_flash<br></code></pre></td></tr></table></figure>
 
